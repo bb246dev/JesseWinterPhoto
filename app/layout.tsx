@@ -7,11 +7,6 @@ export const metadata: Metadata = {
     default: "Jesse Winter",
     template: "%s — Jesse Winter",
   },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
-  },
 };
 
 export default function RootLayout({
