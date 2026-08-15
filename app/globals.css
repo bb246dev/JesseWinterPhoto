@@ -89,20 +89,29 @@ a {
 }
 
 .cover-button {
+  background-color: transparent;
+  background-image: url("/jesse/target-normal.webp");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: contain;
   display: inline-block;
+  height: 104px;
   padding: 0;
   text-decoration: none;
-  width: 130px;
+  width: 104px;
 }
 
-.cover-button img {
-  height: auto;
-  transition: filter 170ms ease-in-out;
-  width: 100%;
+.cover-button span {
+  color: transparent;
+  display: block;
+  font-family: "Raleway", "Helvetica Neue", Arial, sans-serif;
+  font-size: 33px;
+  font-weight: 100;
+  line-height: 104px;
 }
 
-.cover-button:hover img {
-  filter: invert(1);
+.cover-button:hover {
+  background-image: url("/jesse/target-filled.png");
 }
 
 .portfolio-page {

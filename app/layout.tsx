@@ -8,9 +8,9 @@ export const metadata: Metadata = {
     template: "%s — Jesse Winter",
   },
   icons: {
-    icon: "/jesse/favicon.ico",
-    shortcut: "/jesse/favicon.ico",
-    apple: "/jesse/favicon.ico",
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
   },
 };
 

@@ -18,7 +18,7 @@ export default function Home() {
         <h1 aria-hidden="true">p</h1>
         <p className="cover-tagline">MOTION STILLS STUDIO</p>
         <Link aria-label="Open portrait portfolio" className="cover-button" href="/portraits-jesse-winter">
-          <img alt="" aria-hidden="true" height={140} src="/jesse/enter-glyph.png" width={130} />
+          <span aria-hidden="true">O</span>
         </Link>
       </section>
     </main>
