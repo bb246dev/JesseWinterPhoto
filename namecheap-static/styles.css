@@ -11,10 +11,10 @@ a { color: inherit; }
 .cover-tagline { color: #343434; font-size: 19px; font-weight: 400; letter-spacing: .01em; line-height: 1.4; margin: 0 0 155px; }
 .cover-button { display: inline-block; width: 130px; }
 .portfolio-page { min-height: 100vh; }
-.portfolio-sidebar { left: 43px; position: fixed; top: 41px; width: 155px; z-index: 3; }
-.sidebar-logo { height: auto; margin-bottom: 34px; width: 154px; }
+.portfolio-sidebar { left: 43px; position: fixed; top: 41px; width: 170px; z-index: 3; }
+.sidebar-logo { height: auto; margin-bottom: 34px; width: 166px; }
 .portfolio-sidebar nav { display: flex; flex-direction: column; gap: 7px; }
-.portfolio-sidebar nav a { color: #222; font-size: 18px; line-height: 1.35; text-decoration: none; }
+.portfolio-sidebar nav a { color: #222; font-size: 17px; line-height: 1.35; text-decoration: none; }
 .portfolio-sidebar nav a.active { color: #999; }
 .portfolio-sidebar nav span { height: 12px; }
 .social-links { display: flex; gap: 15px; margin-top: 20px; }
