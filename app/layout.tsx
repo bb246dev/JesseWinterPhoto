@@ -21,6 +21,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-US">
+      <head>
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" href="/favicon.ico" />
+      </head>
       <body>{children}</body>
     </html>
   );
