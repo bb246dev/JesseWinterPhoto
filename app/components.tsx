@@ -125,6 +125,19 @@ export function PortraitGallery({ portraits }: { portraits: Portrait[] }) {
           </div>
         ))}
       </div>
+      <div className="portrait-mobile-list">
+        {portraits.map((portrait, index) => (
+          <button
+            aria-label={`Open ${portrait.alt}`}
+            className="portrait-link"
+            key={portrait.src}
+            onClick={() => setActiveIndex(index)}
+            type="button"
+          >
+            <img alt={portrait.alt} height={portrait.height} loading="lazy" src={portrait.src} width={portrait.width} />
+          </button>
+        ))}
+      </div>
       {activePortrait ? (
         <div className="lightbox" onClick={() => setActiveIndex(null)} role="dialog" aria-modal="true">
           <button className="lightbox-close" type="button" aria-label="Close">

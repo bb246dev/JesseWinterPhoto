@@ -1,4 +1,8 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { homeMetadata } from "./seo";
+
+export const metadata: Metadata = homeMetadata();
 
 export default function Home() {
   return (

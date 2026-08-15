@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { GalleryPage } from "../components";
 import { galleries } from "../jesse-data";
+import { pageMetadata } from "../seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/the-greats-jesse-winter",
   title: "The Greats",
-  alternates: { canonical: "/the-greats-jesse-winter" },
-};
+  description: "Notable and Famous Portrait Subjects",
+});
 
 export default function GreatsPage() {
   return (

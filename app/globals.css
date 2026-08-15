@@ -91,12 +91,18 @@ a {
 .cover-button {
   display: inline-block;
   padding: 0;
+  text-decoration: none;
   width: 130px;
 }
 
 .cover-button img {
   height: auto;
+  transition: filter 170ms ease-in-out;
   width: 100%;
+}
+
+.cover-button:hover img {
+  filter: invert(1);
 }
 
 .portfolio-page {
@@ -293,6 +299,10 @@ a {
   min-width: 0;
 }
 
+.portrait-mobile-list {
+  display: none;
+}
+
 .portrait-link {
   background: transparent;
   border: 0;
@@ -400,27 +410,30 @@ a {
   }
 
   .portfolio-sidebar {
-    margin: 34px 24px 0;
+    margin: 22px 0 0 22px;
     position: static;
-    text-align: center;
-    width: auto;
+    text-align: left;
+    width: 170px;
   }
 
   .sidebar-logo {
-    margin: 0 auto 28px;
+    margin: 0 0 18px;
+    width: 155px;
   }
 
   .portfolio-sidebar nav {
-    align-items: center;
+    display: none;
   }
 
   .social-links {
-    justify-content: center;
+    gap: 16px;
+    justify-content: flex-start;
+    margin-top: 0;
   }
 
   .portfolio-wrap {
     margin: 0;
-    padding: 42px 20px 0;
+    padding: 63px 20px 0;
   }
 
   .portfolio-title {
@@ -429,7 +442,13 @@ a {
   }
 
   .portrait-grid {
+    display: none;
+  }
+
+  .portrait-mobile-list {
+    display: flex;
     flex-direction: column;
+    gap: 30px;
   }
 
   .about-layout,
