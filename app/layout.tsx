@@ -1,50 +1,44 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { site } from "./site-data";
+
+const description =
+  "Jesse Winter is a New York City-based photographer working largely in portrait photography. His work extends across genres, including editorial, documentary, commercial, and environmental.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL("https://jessewinter.com"),
   title: {
-    default: "Cayuga House | Downtown Ithaca Vacation Rental",
-    template: "%s | Cayuga House",
+    default: "Jesse Winter",
+    template: "%s — Jesse Winter",
   },
-  description: site.description,
-  keywords: [
-    "Cayuga House",
-    "Ithaca vacation rental",
-    "downtown Ithaca rental",
-    "Fall Creek Ithaca",
-    "Cayuga Lake lodging",
-    "Cornell vacation rental",
-  ],
+  description,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Cayuga House | Downtown Ithaca Vacation Rental",
-    description: site.description,
-    url: site.url,
-    siteName: "Cayuga House",
+    title: "Jesse Winter",
+    description,
+    url: "https://jessewinter.com",
+    siteName: "Jesse Winter",
     images: [
       {
-        url: "/assets/04-cayuga-house.jpg",
+        url: "/jesse/logo.png",
         width: 1500,
-        height: 1200,
-        alt: "Exterior of Cayuga House in downtown Ithaca.",
+        height: 222,
+        alt: "Jesse Winter",
       },
     ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Cayuga House | Downtown Ithaca Vacation Rental",
-    description: site.description,
-    images: ["/assets/04-cayuga-house.jpg"],
+    card: "summary",
+    title: "Jesse Winter",
+    description,
+    images: ["/jesse/logo.png"],
   },
   icons: {
-    icon: "/assets/01-favicon.ico",
-    shortcut: "/assets/01-favicon.ico",
+    icon: "/jesse/favicon.ico",
+    shortcut: "/jesse/favicon.ico",
   },
 };
 
@@ -54,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-US">
       <body>{children}</body>
     </html>
   );
