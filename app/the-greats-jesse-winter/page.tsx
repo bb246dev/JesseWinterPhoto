@@ -15,6 +15,7 @@ export default function GreatsPage() {
       activeKey="greats"
       intro="Through the years some of my favorite notable and famous subjects"
       portraits={galleries.greats}
+      showCaptions
       title="The Greats"
     />
   );

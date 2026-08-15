@@ -49,25 +49,33 @@ export function GalleryPage({
   title,
   intro,
   portraits,
+  showCaptions = false,
 }: {
   activeKey: string;
   title: string;
   intro?: string;
   portraits: Portrait[];
+  showCaptions?: boolean;
 }) {
   return (
     <PortfolioShell activeKey={activeKey}>
       <section className="portfolio-wrap">
         <h1 className="portfolio-title">{title}</h1>
         {intro ? <p className="gallery-intro">{intro}</p> : null}
-        <PortraitGallery portraits={portraits} />
+        <PortraitGallery portraits={portraits} showCaptions={showCaptions} />
       </section>
       <ContactFooter />
     </PortfolioShell>
   );
 }
 
-export function PortraitGallery({ portraits }: { portraits: Portrait[] }) {
+export function PortraitGallery({
+  portraits,
+  showCaptions = false,
+}: {
+  portraits: Portrait[];
+  showCaptions?: boolean;
+}) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const activePortrait = activeIndex === null ? null : portraits[activeIndex];
   const columns = distributePortraits(portraits);
@@ -106,36 +114,40 @@ export function PortraitGallery({ portraits }: { portraits: Portrait[] }) {
         {columns.map((column, columnIndex) => (
           <div className="portrait-column" key={columnIndex}>
             {column.map(({ portrait, index }) => (
-              <button
-                aria-label={`Open ${portrait.alt}`}
-                className="portrait-link"
-                key={portrait.src}
-                onClick={() => setActiveIndex(index)}
-                type="button"
-              >
-                <img
-                  alt={portrait.alt}
-                  height={portrait.height}
-                  loading="lazy"
-                  src={portrait.src}
-                  width={portrait.width}
-                />
-              </button>
+              <figure className="portrait-figure" key={portrait.src}>
+                <button
+                  aria-label={`Open ${portrait.alt}`}
+                  className="portrait-link"
+                  onClick={() => setActiveIndex(index)}
+                  type="button"
+                >
+                  <img
+                    alt={portrait.alt}
+                    height={portrait.height}
+                    loading="lazy"
+                    src={portrait.src}
+                    width={portrait.width}
+                  />
+                </button>
+                {showCaptions ? <figcaption>{greatsCaptions[index] || portrait.alt}</figcaption> : null}
+              </figure>
             ))}
           </div>
         ))}
       </div>
       <div className="portrait-mobile-list">
         {portraits.map((portrait, index) => (
-          <button
-            aria-label={`Open ${portrait.alt}`}
-            className="portrait-link"
-            key={portrait.src}
-            onClick={() => setActiveIndex(index)}
-            type="button"
-          >
-            <img alt={portrait.alt} height={portrait.height} loading="lazy" src={portrait.src} width={portrait.width} />
-          </button>
+          <figure className="portrait-figure" key={portrait.src}>
+            <button
+              aria-label={`Open ${portrait.alt}`}
+              className="portrait-link"
+              onClick={() => setActiveIndex(index)}
+              type="button"
+            >
+              <img alt={portrait.alt} height={portrait.height} loading="lazy" src={portrait.src} width={portrait.width} />
+            </button>
+            {showCaptions ? <figcaption>{greatsCaptions[index] || portrait.alt}</figcaption> : null}
+          </figure>
         ))}
       </div>
       {activePortrait ? (
@@ -209,26 +221,32 @@ export function VideoPage() {
 export function AboutPage() {
   return (
     <PortfolioShell activeKey="about">
-      <section className="portfolio-wrap content-wrap about-layout">
-        {about.image ? (
-          <img
-            alt={about.image.alt || "Jesse Winter portrait"}
-            className="about-image"
-            height={about.image.height}
-            src={about.image.src}
-            width={about.image.width}
-          />
-        ) : null}
+      <section className="portfolio-wrap content-wrap about-page">
+        <div className="about-layout">
+          <div className="text-content about-copy">
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          {about.image ? (
+            <img
+              alt={about.image.alt || "Jesse Winter portrait"}
+              className="about-image"
+              height={about.image.height}
+              src={about.image.src}
+              width={about.image.width}
+            />
+          ) : null}
+        </div>
         <div className="text-content">
-          {about.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <h1>CLIENTS</h1>
+          <h1 className="client-title">CLIENTS</h1>
+          <hr className="client-rule" />
           <div className="client-list">
             {about.clients.map((client) => (
               <p key={client}>{client}</p>
             ))}
           </div>
+          <hr className="client-rule" />
         </div>
       </section>
       <ContactFooter />
@@ -237,16 +255,44 @@ export function AboutPage() {
 }
 
 export function Ten10Page() {
+  const [intro, floors, community, email, phone] = ten10.paragraphs;
+  const services = ten10.services.slice(0, 20);
+  const studioLinks = ten10.services.slice(20, 23);
+  const manifesto = ten10.services.slice(23);
+
   return (
     <PortfolioShell activeKey="ten10">
-      <section className="portfolio-wrap content-wrap">
-        <h1 className="portfolio-title">TEN10 STUDIOS</h1>
-        <div className="text-content ten10-copy">
-          {ten10.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+      <section className="portfolio-wrap ten10-page">
+        <img className="ten10-hero" src="/jesse/ten10-01.jpg" alt="TEN10 Studios interior" />
+        <div className="ten10-intro">
+          <div className="text-content ten10-copy">
+            <h1 className="portfolio-title">TEN10 STUDIOS</h1>
+            {[intro, floors, community, email, phone].map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <img className="ten10-logo" src="/jesse/ten10-02.png" alt="TEN10 Studios" />
+        </div>
+        <img className="ten10-wide" src="/jesse/ten10-03.jpg" alt="TEN10 Studios studio space" />
+        <div className="ten10-services">
+          <h2>Services</h2>
+          <div>
+            {services.map((item) => (
+              <p key={item}>{item}</p>
+            ))}
+          </div>
         </div>
         <PortraitGallery portraits={galleries.ten10} />
+        <div className="ten10-links">
+          {studioLinks.map((item) => (
+            <p key={item}>{item}</p>
+          ))}
+        </div>
+        <div className="ten10-manifesto">
+          {manifesto.map((item, index) =>
+            index === 0 || index === 2 ? <h2 key={item}>{item}</h2> : <p key={item}>{item}</p>,
+          )}
+        </div>
       </section>
       <ContactFooter />
     </PortfolioShell>
@@ -257,16 +303,25 @@ export function ContactPage() {
   return (
     <PortfolioShell activeKey="contact">
       <section className="portfolio-wrap content-wrap contact-layout">
-        {contact.blocks.map((block) => (
-          <p key={block}>
-            {block.split("\n").map((line) => (
-              <span key={line}>
-                {line}
-                <br />
-              </span>
-            ))}
-          </p>
-        ))}
+        <div className="contact-details">
+          {contact.blocks.map((block) => (
+            <p key={block}>
+              {block.split("\n").map((line, index) => (
+                <span className={index === 0 ? "contact-name" : ""} key={`${line}-${index}`}>
+                  {line}
+                  <br />
+                </span>
+              ))}
+            </p>
+          ))}
+        </div>
+        <iframe
+          aria-label="Map to TEN10 Studios"
+          className="contact-map"
+          loading="lazy"
+          src="https://www.google.com/maps?q=10-10%2047th%20Road%2C%20Long%20Island%20City%2C%20NY%2011101&output=embed"
+          title="TEN10 Studios map"
+        />
       </section>
     </PortfolioShell>
   );
@@ -302,3 +357,24 @@ function distributePortraits(portraits: Portrait[]) {
 
   return columns;
 }
+
+const greatsCaptions = [
+  "Laurie Anderson",
+  "Philip Glass",
+  "Tony Vaccaro",
+  "Tara Donovan",
+  "Ashley C. Ford",
+  "Salman Rushdie",
+  "Terry Gross",
+  "Francine Prose",
+  "Barry Diller",
+  "Blahz",
+  "Paul Begala",
+  "Karl Rove",
+  "Simon Doonan",
+  "Francine Prose",
+  "Steve McCurry",
+  "Ashley C. Ford",
+  "Tony Vaccaro",
+  "Laurie Anderson",
+];
